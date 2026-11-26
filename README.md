@@ -22,9 +22,11 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 ## Verilog Program
 
 
+<img width="1258" height="609" alt="1" src="https://github.com/user-attachments/assets/d8045195-f72f-43ce-9dcf-cda4cb489485" />
 
 ## TestBench Program
 
+<img width="1258" height="609" alt="1" src="https://github.com/user-attachments/assets/a53e6a4a-2ca4-47f4-98d0-2cc73178c5f5" />
 
 
 

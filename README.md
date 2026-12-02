@@ -21,22 +21,53 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
 
+    //gedit fun.v
+module fun (
+input wire A, 
+input wire B, 
+output wire F 
+); 
+assign F = (~A) | B ;    // F = A' + B 
+endmodule
 
-<img width="1258" height="609" alt="1" src="https://github.com/user-attachments/assets/d8045195-f72f-43ce-9dcf-cda4cb489485" />
 
 ## TestBench Program
 
-<img width="1258" height="609" alt="1" src="https://github.com/user-attachments/assets/a53e6a4a-2ca4-47f4-98d0-2cc73178c5f5" />
 
+// gedit tb.v
+module tb;
+    reg A, B;
+    wire F;
+    // Instantiate the design under test (DUT)
+    fun uut (
+        .A(A),
+        .B(B),
+        .F(F)
+    );
 
+    initial begin
+        // ---- VCD dump setup ----
+        $dumpfile("fun.vcd");   // name of the VCD file to be generated
+        $dumpvars(0, tb);   // dump all signals in this testbench hierarchy
 
+        // ---- Apply all 4 input combinations ----
+        $monitor("Time=%0t A=%b B=%b | F=%b", $time, A, B, F);
 
+        A = 0; B = 0; #10;
+        A = 0; B = 1; #10;
+        A = 1; B = 0; #10;
+        A = 1; B = 1; #10;
 
+        #10 $finish;
+    end
+
+endmodule
 
     
 ## Truth Table
  
-<img width="795" height="311" alt="image" src="https://github.com/user-attachments/assets/dd4ba5b9-016b-4ae5-a693-f309c60c4c0e" />
+<img width="795" height="311" alt="image" src="https://github.com/user-attachments/assets/8be06d4f-2a30-488e-9bbf-944f0703cb77" />
+
 
 ## Simulation Procedure
 STEP 1 – Open Terminal
@@ -86,6 +117,7 @@ was minimized to F=B'D'+BD.
 and successfully implemented using Verilog HDL.
 
 ## OUTPUT
+<img width="1258" height="609" alt="1" src="https://github.com/user-attachments/assets/c07a7f7f-1083-4071-b4dd-5b116a6ea016" />
 
 
 
